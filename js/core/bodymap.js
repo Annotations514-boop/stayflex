@@ -6,11 +6,11 @@ import { addDays } from './dates.js';
 
 /**
  * side: Ansicht, in der der Bereich antippbar ist ('vorn' | 'hinten').
- * bones: ein Knochen oder zwei (dann die Mitte dazwischen). dy verschiebt die Markierung in Bildhöhen (0..1).
+ * bones: ein Knochen oder zwei (dann die Mitte dazwischen). dx/dy verschieben die Markierung in Bildbreiten/-höhen (0..1).
  * area: Bereich der Übungsdatenbank, der bei Beschwerden geschont wird.
  */
 export const REGIONS = [
-  { id: 'kopf', name: 'Kopf', side: 'vorn', bones: ['Head'], dy: -0.03, area: null },
+  { id: 'kopf', name: 'Kopf', side: 'vorn', bones: ['Head'], dy: -0.082, area: null },
   { id: 'schulter-l', name: 'Schulter links', side: 'vorn', bones: ['L_UpperArm'], area: 'schultern' },
   { id: 'schulter-r', name: 'Schulter rechts', side: 'vorn', bones: ['R_UpperArm'], area: 'schultern' },
   { id: 'brust', name: 'Brust', side: 'vorn', bones: ['Spine2'], dy: 0.02, area: null },
@@ -28,14 +28,14 @@ export const REGIONS = [
   { id: 'fuss-l', name: 'Fuß links', side: 'vorn', bones: ['L_Foot'], area: 'beine' },
   { id: 'fuss-r', name: 'Fuß rechts', side: 'vorn', bones: ['R_Foot'], area: 'beine' },
   { id: 'nacken', name: 'Nacken', side: 'hinten', bones: ['Neck'], area: 'nacken' },
-  { id: 'schulterblatt-l', name: 'Schulterblatt links', side: 'hinten', bones: ['L_Clavicle', 'Spine2'], dy: 0.02, area: 'schultern' },
-  { id: 'schulterblatt-r', name: 'Schulterblatt rechts', side: 'hinten', bones: ['R_Clavicle', 'Spine2'], dy: 0.02, area: 'schultern' },
-  { id: 'ruecken-oben', name: 'Oberer Rücken', side: 'hinten', bones: ['Spine2'], dy: 0.03, area: 'ruecken' },
-  { id: 'ruecken-unten', name: 'Unterer Rücken', side: 'hinten', bones: ['Spine'], dy: -0.01, area: 'ruecken' },
-  { id: 'gesaess-l', name: 'Gesäß links', side: 'hinten', bones: ['L_Thigh'], area: 'huefte' },
-  { id: 'gesaess-r', name: 'Gesäß rechts', side: 'hinten', bones: ['R_Thigh'], area: 'huefte' },
-  { id: 'beinrueck-l', name: 'Oberschenkel hinten links', side: 'hinten', bones: ['L_Thigh', 'L_Calf'], area: 'beine' },
-  { id: 'beinrueck-r', name: 'Oberschenkel hinten rechts', side: 'hinten', bones: ['R_Thigh', 'R_Calf'], area: 'beine' },
+  { id: 'schulterblatt-l', name: 'Schulterblatt links', side: 'hinten', bones: ['L_Clavicle', 'Spine2'], dx: -0.05, dy: 0.008, area: 'schultern' },
+  { id: 'schulterblatt-r', name: 'Schulterblatt rechts', side: 'hinten', bones: ['R_Clavicle', 'Spine2'], dx: 0.05, dy: 0.008, area: 'schultern' },
+  { id: 'ruecken-oben', name: 'Oberer Rücken', side: 'hinten', bones: ['Spine2'], dy: 0.062, area: 'ruecken' },
+  { id: 'ruecken-unten', name: 'Unterer Rücken', side: 'hinten', bones: ['Spine'], dy: 0.012, area: 'ruecken' },
+  { id: 'gesaess-l', name: 'Gesäß links', side: 'hinten', bones: ['L_Thigh'], dy: 0.028, area: 'huefte' },
+  { id: 'gesaess-r', name: 'Gesäß rechts', side: 'hinten', bones: ['R_Thigh'], dy: 0.028, area: 'huefte' },
+  { id: 'beinrueck-l', name: 'Oberschenkel hinten links', side: 'hinten', bones: ['L_Thigh', 'L_Calf'], dy: 0.022, area: 'beine' },
+  { id: 'beinrueck-r', name: 'Oberschenkel hinten rechts', side: 'hinten', bones: ['R_Thigh', 'R_Calf'], dy: 0.022, area: 'beine' },
   { id: 'wade-l', name: 'Wade links', side: 'hinten', bones: ['L_Calf', 'L_Foot'], area: 'beine' },
   { id: 'wade-r', name: 'Wade rechts', side: 'hinten', bones: ['R_Calf', 'R_Foot'], area: 'beine' },
 ];
