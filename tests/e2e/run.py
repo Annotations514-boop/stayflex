@@ -477,7 +477,7 @@ def einschraenkungen_gelten_immer(c):
 def plan_woche_programme_routinen(c):
     pg = c.open(base(checkins=CHECKIN, weekPlan={'0': {'mode': 'programm', 'id': 'buero', 'minutes': 2}}))
     # Kein fester Wochenplan mehr: Ein früher gespeicherter Plan bestimmt die Einheit des Tages nicht.
-    pg.wait_for_selector('#start'); assert 'Wochenplan' not in pg.text_content('#einheit-art') and pg.text_content('#einheit-titel') != 'Büro-Pause'
+    pg.wait_for_selector('#start'); assert 'Wochenplan' not in pg.text_content('#einheit-art') and pg.text_content('#einheit-titel') != 'Kurze Pause'
     pg.click('#nav-menue'); pg.wait_for_selector('#menue')
     assert [e.text_content() for e in pg.query_selector_all('#menue strong')] == ['Verlauf', 'Profil', 'Favoriten', 'Programme und Routinen', 'Einstellungen']
     pg.click('#menue-programme'); pg.wait_for_selector('#plan-programme')
@@ -560,14 +560,14 @@ def alltagsprogramme_starten(c):
 @test
 def verlauf_woche_monat_diagramme(c):
     ses = [{'id': 'a', 'date': '2026-12-08', 'program': 'Morgenroutine', 'items': [{'id': 'kopf-nicken'}], 'seconds': 300, 'completed': True, 'tolerated': True, 'post': {'mobility': 2}},
-           {'id': 'b', 'date': TODAY, 'program': 'Büro-Pause', 'items': [{'id': 'arme-pendeln'}, {'id': 'gibt-es-nicht'}], 'seconds': 120, 'completed': True, 'tolerated': True, 'post': {'mobility': 4}}]
+           {'id': 'b', 'date': TODAY, 'program': 'Kurze Pause', 'items': [{'id': 'arme-pendeln'}, {'id': 'gibt-es-nicht'}], 'seconds': 120, 'completed': True, 'tolerated': True, 'post': {'mobility': 4}}]
     pg = c.open(base(checkins=CHECKIN + [{'date': '2026-12-18', 'pain': 5, 'moods': [], 'areas': []}], sessions=ses, bodymap=[{'date': TODAY, 'region': 'nacken', 'intensity': 2, 'kind': None}]))
     go(pg, 'verlauf')
     assert [pg.text_content(f'#zahl-{k} strong') for k in ('einheiten', 'minuten', 'tage')] == ['1', '2', '1']
     for i in ('wochen-diagramm', 'dauer-diagramm', 'schmerz-diagramm', 'beweglichkeit-diagramm'):
         assert pg.query_selector(f'#{i}'), i
     assert 'Mo: 2 Min' in pg.get_attribute('#wochen-diagramm', 'aria-label').replace('21.12.', 'Mo') or '2 Min' in pg.get_attribute('#wochen-diagramm', 'aria-label')
-    assert 'Büro-Pause' in pg.text_content('#historie') and 'Arme locker pendeln' in pg.text_content('#historie') and 'Nacken' in pg.text_content('.bereich-liste')
+    assert 'Kurze Pause' in pg.text_content('#historie') and 'Arme locker pendeln' in pg.text_content('#historie') and 'Nacken' in pg.text_content('.bereich-liste')
     pg.click('#spanne-1'); pg.wait_for_selector('#kalender')
     assert [pg.text_content(f'#zahl-{k} strong') for k in ('einheiten', 'minuten', 'tage')] == ['2', '7', '2']
     assert len(pg.query_selector_all('#kalender .gemacht')) == 2

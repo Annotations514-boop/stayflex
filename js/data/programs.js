@@ -5,7 +5,7 @@
 export const PROGRAMS = [
   { id: 'morgen', name: 'Morgenroutine', text: 'Sanft in den Tag kommen', minutes: 5,
     prefs: { nacken: 3, schultern: 3, mobilitaet: 3, ruecken: 2, arme: 1, atmung: 1 }, preview: 'ruecken-rund-lang-sitz' },
-  { id: 'buero', name: 'Büro-Pause', text: 'Zwischendurch, ohne aufzustehen', minutes: 2,
+  { id: 'buero', name: 'Kurze Pause', text: 'Zwischendurch, ohne aufzustehen', minutes: 2,
     prefs: { nacken: 3, schultern: 3, arme: 2, mobilitaet: 2 }, positions: ['sitzen'], preview: 'schultern-kreisen' },
   { id: 'sitzen', name: 'Nach langem Sitzen', text: 'Hüfte und Beine wecken', minutes: 5,
     prefs: { huefte: 3, beine: 3, ganzkoerper: 3, ruecken: 2, mobilitaet: 2 }, preview: 'gewicht-verlagern-stand' },
