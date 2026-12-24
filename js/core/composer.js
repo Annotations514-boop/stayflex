@@ -83,7 +83,14 @@ export function composeSession({ exercises, state, checkin, date, slot, programI
     return { kind: 'skip', reason: 'nichts-frei', title: 'Heute Pause', message: TXT.auslassen, why: [...why, 'Im Moment passt keine Übung zu deiner Tagesform und deinen Einschränkungen.'], gate };
   }
   const target = effectiveMinutes(state, gate, minutes || (chosen ? chosen.minutes : null)) * 60;
-  const items = pick(pool, program, target, state, date);
+  let items;
+  if (program.items) {
+    // Feste Abfolge: der Reihe nach, was heute passt, bis die Zeit voll ist.
+    const fits = program.items.map((id) => pool.find((ex) => ex.id === id)).filter(Boolean);
+    if (fits.length < program.items.length) why.push('Ein Teil des Programms passt heute nicht und fehlt deshalb.');
+    let sum = 0;
+    items = fits.filter((ex, i) => (i === 0 || sum + ex.durationSec <= target + 20) && (sum += ex.durationSec));
+  } else items = pick(pool, program, target, state, date);
   if (!items.length) return { kind: 'skip', reason: 'nichts-frei', title: 'Heute Pause', message: TXT.auslassen, why, gate };
   return buildSession(program, items, why, gate);
 }

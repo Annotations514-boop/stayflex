@@ -575,3 +575,7 @@ h2 { font-size: 1.32rem; line-height: 1.15; }
   .checkin .ci-spalte > .frage-titel:first-child { margin-top: 0; }
   .checkin .koerper-rahmen { width: min(100%, 19rem, calc(52dvh * 400 / 820)); }
 }
+
+/* Fertiges Programm auf der Seite eines Körperbereichs. */
+.bereich-programm { display: grid; gap: .4rem; justify-items: start; padding: 1.2rem; border-radius: var(--r); background: var(--akzent-2); }
+.bereich-programm .btn { margin-top: .5rem; }

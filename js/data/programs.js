@@ -1,5 +1,6 @@
 // Alltagsprogramme: kurze Einheiten für typische Momente des Tages.
 // prefs gewichtet die Kategorien, aus denen das Programm zusammengestellt wird.
+// items legt stattdessen eine feste Abfolge fest, areas zeigt das Programm auch auf der Seite dieser Körperbereiche.
 // Welche Übungen es am Ende sind, entscheidet js/core/composer.js nach Tagesform und Einschränkungen.
 
 export const PROGRAMS = [
@@ -15,6 +16,10 @@ export const PROGRAMS = [
     prefs: { entspannung: 3, atmung: 3, nacken: 2, ruecken: 1 }, maxIntensity: 1, preview: 'kopf-nicken' },
   { id: 'entspannung', name: 'Kurze Entspannung', text: 'Zwei Minuten nur für den Atem', minutes: 2,
     prefs: { atmung: 3, entspannung: 3 }, calm: true, preview: 'atem-ruhe-sitz' },
+  // Für Arme, die beim Anheben schmerzen: nur Übungen, bei denen die Oberarme unten bleiben.
+  { id: 'schulter', name: 'Schulter schonend', text: 'Beweglich bleiben, ohne die Arme zu heben', minutes: 5,
+    items: ['arme-pendeln', 'schultern-kreisen', 'schulterblaetter-zusammen', 'ellbogen-zurueck', 'nacken-neigen'],
+    areas: ['schultern', 'arme'], preview: 'arme-pendeln' },
 ];
 export const PROGRAM_BY_ID = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));
 

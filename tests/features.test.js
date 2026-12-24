@@ -116,7 +116,7 @@ test('Alternativen: gleiches Ziel, nie schwerer, nichts Pausiertes, nichts gegen
 
 test('Alltagsprogramme: jedes ergibt eine Einheit in der vorgesehenen Länge', () => {
   const state = defaultState();
-  assert.equal(PROGRAMS.length, 6);
+  assert.equal(PROGRAMS.length, 7);
   for (const p of PROGRAMS) {
     const s = compose(state, { programId: p.id });
     assert.equal(s.kind, 'session', p.id);
@@ -130,6 +130,13 @@ test('Alltagsprogramme: jedes ergibt eine Einheit in der vorgesehenen Länge', (
     const s = compose(state, { minutes });
     assert.ok(s.totalSec <= minutes * 60 + 20 && s.totalSec >= minutes * 60 - 75, `${minutes} Minuten: ${s.totalSec} s`);
   }
+});
+
+test('Schulter schonend: feste Abfolge, die Arme bleiben unten', () => {
+  const p = PROGRAMS.find((x) => x.id === 'schulter');
+  const state = setLimits(defaultState(), { arms: 'keine' });
+  assert.deepEqual(ids(compose(state, { programId: 'schulter' })), p.items);
+  for (const id of p.items) assert.equal(EXERCISE_BY_ID[id].armElevation, 'keine', id);
 });
 
 test('Eigene Routine: feste Reihenfolge, Unpassendes fällt mit Begründung weg', () => {

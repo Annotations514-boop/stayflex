@@ -6,10 +6,11 @@
 
 import { h } from '../dom.js';
 import { icon } from '../icons.js';
-import { backBar, note, section, segmented } from '../components.js';
+import { backBar, button, note, section, segmented } from '../components.js';
 import { minutesText } from '../cards.js';
 import { posterImage } from '../figure.js';
-import { openExercise } from '../launch.js';
+import { launch, openExercise } from '../launch.js';
+import { PROGRAMS } from '../../data/programs.js';
 import { FOCUS_AREAS, FOCUS_KINDS } from '../../data/focus.js';
 import { LEVEL_NAME } from '../../data/kraft.js';
 import { focusLists, focusOverview, kindsShown } from '../../core/focus.js';
@@ -92,6 +93,9 @@ export function focusScreen(app) {
     h('h1', {}, area.name),
     h('p', { class: 'vorspann' }, area.text),
     chipRow,
+    PROGRAMS.filter((p) => p.areas?.includes(area.id)).map((p) => h('div', { class: 'bereich-programm' },
+      h('h2', {}, p.name), h('p', {}, `${p.text} · ${p.minutes} Minuten`),
+      button('Programm starten', () => launch(app, { programId: p.id }), { id: `bereich-prog-${p.id}`, ic: 'play' }))),
     segmented({ id: 'art', label: 'Was möchtest du?', value: ui.kind, options: FOCUS_KINDS, onChange: (v) => { ui.kind = v; app.render(); } }),
     shown.includes('staerken') && kraftOff ? note('ruhe', 'Heute keine Kraftübungen', gate.why[0] || 'Deine Tagesform spricht heute für etwas Sanftes. Ansehen kannst du alles.') : null,
     shown.map(block));

@@ -166,7 +166,7 @@ test('Stufenwahl: gewählte Stufe, sonst die nächste darunter, sonst eine einfa
 
 test('Die Einheit des Tages und die Alltagsprogramme enthalten nie Kraftübungen', () => {
   const state = open();
-  for (const programId of [null, 'morgen', 'buero', 'sitzen', 'feierabend', 'abend', 'entspannung']) {
+  for (const programId of [null, 'morgen', 'buero', 'sitzen', 'feierabend', 'abend', 'entspannung', 'schulter']) {
     for (let d = 1; d <= 9; d++) {
       const plan = composeSession({ exercises: offered(state), state, checkin: null, date: `2027-01-0${d}`, slot: 'tag', minutes: 10, programId });
       for (const it of plan.items || []) assert.notEqual(EXERCISE_BY_ID[it.id].group, 'kraft', `${programId}: ${it.id}`);
