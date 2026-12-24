@@ -1,0 +1,12 @@
+{
+  "name": "stay-flex",
+  "version": "2.3.1",
+  "private": true,
+  "type": "module",
+  "description": "Stay Flex: kurze Bewegungseinheiten für den Alltag, gezeigt von einer 3D-Figur. Web-App ohne Build-Schritt.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "serve": "python3 -m http.server 8765",
+    "test:browser": "python3 tests/e2e/run.py"
+  }
+}

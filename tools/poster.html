@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><title>MOVA: Vorschaubilder erzeugen</title></head>
+<body>
+<script type="module">
+// Entwicklungswerkzeug: rendert für ein Modell (?modell=mann|frau) das Vorschaubild jeder Übung,
+// die beiden Körperbilder und die Lage der Körperstellen. tools/poster.py holt das Ergebnis ab und schreibt die Dateien.
+import { EXERCISES } from '../js/data/exercises.js';
+import { STAND_NEUTRAL } from '../js/data/poses.js';
+import { REGIONS } from '../js/core/bodymap.js';
+import { MUSCLES } from '../js/data/knowledge.js';
+import { loadStudio, projectBones } from '../js/ui/studio.js';
+import { CAMERAS, cameraOrder } from '../js/ui/cameras.js';
+
+const model = new URLSearchParams(location.search).get('modell') || 'mann';
+const studio = await loadStudio(model);
+const shot = (w, h, view) => {
+  const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+  Object.assign(view, { canvas, ctx: canvas.getContext('2d') });
+  studio.render(view);
+  return canvas.toDataURL('image/webp', 0.84);
+};
+const out = { posters: {}, points: {} };
+for (const ex of EXERCISES) {
+  const a = ex.animation, plane = a.defaultView, v = a.views[plane];
+  const start = v.poses[a.intro.pose];
+  const base = studio.baseFor(start, plane, ex.position, v.prop);
+  const poses = Object.values(v.poses);
+  if (v.mistake) poses.push(v.mistake.pose);
+  const box = studio.frame(poses, plane, base);
+  const camera = CAMERAS[cameraOrder(ex)[0]];
+  // Das Bild zeigt die erste Zielhaltung der Übung: daran erkennt man sie am besten.
+  out.posters[ex.id] = shot(480, 552, { pose: v.poses[a.cycle[0].to], plane, base, box, camera, zoom: 1.04 });
+  if (v.mistake) out.posters[ex.id + '-fehler'] = shot(360, 450, { pose: v.mistake.pose, plane, base, box, camera, zoom: 1.04 });
+}
+const bones = new Set();
+for (const r of REGIONS) r.bones.forEach((b) => bones.add(b));
+for (const m of Object.values(MUSCLES)) for (const sp of m.spots) sp.bones.forEach((b) => bones.add(b));
+const base = studio.baseFor(STAND_NEUTRAL, 'vorne', 'stehen', 'keine');
+const box = studio.frame([STAND_NEUTRAL], 'vorne', base);
+for (const [side, cam] of [['vorn', 'karteVorn'], ['hinten', 'karteHinten']]) {
+  out.posters['koerper-' + side] = shot(400, 820, { pose: STAND_NEUTRAL, plane: 'vorne', base, box, camera: CAMERAS[cam], zoom: 1.02 });
+  out.points[side] = Object.fromEntries([...bones].sort().map((b) => { const p = projectBones(studio, [b]); return [b, [Math.round(p.x * 1e4) / 1e4, Math.round(p.y * 1e4) / 1e4]]; }));
+}
+window.__ergebnis = out;
+</script>
+</body>
+</html>

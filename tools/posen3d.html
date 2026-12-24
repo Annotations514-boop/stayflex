@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>MOVA: Kontaktbogen der 3D-Haltungen</title>
+<style>
+  body { margin: 0; font: 13px system-ui, sans-serif; background: #f6f3ec; color: #16171b; }
+  #bogen { display: grid; grid-template-columns: repeat(var(--spalten, 4), 1fr); gap: 6px; padding: 6px; }
+  figure { margin: 0; background: linear-gradient(#efeade, #e3dccb); border-radius: 10px; overflow: hidden; position: relative; }
+  figure canvas { display: block; width: 100%; aspect-ratio: var(--ar, 0.8); }
+  figcaption { position: absolute; left: 8px; top: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="bogen"></div>
+<script type="module">
+// Entwicklungswerkzeug: zeigt Haltungen der Übungen als Standbilder.
+// ?ex=id,id   nur diese Übungen     ?cam=seite|vorne|schraeg|hinten|andere     ?modell=mann|frau
+// ?spalten=4  ?ar=0.8  ?t=0.5 (Zwischenstand zwischen Start und Zielhaltung)
+import { EXERCISES } from '../js/data/exercises.js';
+import { loadStudio } from '../js/ui/studio.js';
+import { CAMERAS, cameraOrder } from '../js/ui/cameras.js';
+import { lerpPose } from '../js/core/rig.js';
+
+const q = new URLSearchParams(location.search);
+const only = q.get('ex')?.split(',');
+const bogen = document.getElementById('bogen');
+bogen.style.setProperty('--spalten', q.get('spalten') || 4);
+bogen.style.setProperty('--ar', q.get('ar') || 0.8);
+const studio = await loadStudio(q.get('modell') || 'mann');
+let n = 0;
+for (const ex of EXERCISES) {
+  if (only && !only.includes(ex.id)) continue;
+  const a = ex.animation, plane = a.defaultView, v = a.views[plane];
+  const start = v.poses[a.intro.pose];
+  const base = studio.baseFor(start, plane, ex.position, v.prop);
+  const box = studio.frame(Object.values(v.poses), plane, base);
+  const names = q.get('nur') ? q.get('nur').split(',') : Object.keys(v.poses);
+  for (const name of names) {
+    if (!v.poses[name]) continue;
+    const fig = document.createElement('figure');
+    const canvas = document.createElement('canvas');
+    fig.append(canvas, Object.assign(document.createElement('figcaption'), { textContent: `${ex.id} · ${name}` }));
+    bogen.append(fig);
+    const r = canvas.getBoundingClientRect();
+    canvas.width = Math.round(r.width * 2); canvas.height = Math.round(r.height * 2);
+    const t = Number(q.get('t') || 1);
+    const view = { canvas, ctx: canvas.getContext('2d'), pose: lerpPose(start, v.poses[name], t), plane, base, box, camera: CAMERAS[q.get('cam') || cameraOrder(ex)[0]] };
+    studio.render(view);
+    n++;
+  }
+}
+document.title = 'fertig ' + n;
+window.__fertig = true;
+</script>
+</body>
+</html>

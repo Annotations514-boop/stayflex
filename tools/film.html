@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><title>MOVA: Filme rendern</title></head>
+<body>
+<script type="module">
+// Entwicklungswerkzeug: rendert den Bewegungsablauf jeder Übung Bild für Bild aus dem 3D-Modell.
+// tools/film.py ruft window.film.* auf, holt die Bilder ab und macht daraus mit ffmpeg die Filme in videos/.
+// Gerendert wird die nahtlose Schleife aus core/timeline.js (buildLoop): ein Durchgang, wie er im Training abläuft,
+// mit Pfeilen für die Bewegungsrichtung und der Hervorhebung der beteiligten Bereiche.
+import { EXERCISES } from '../js/data/exercises.js';
+import { buildLoop, sampleTimeline, breathLevel, endPose } from '../js/core/timeline.js';
+import { lerpPose } from '../js/core/rig.js';
+import { loadStudio } from '../js/ui/studio.js';
+import { CAMERAS, cameraOrder, framing } from '../js/ui/cameras.js';
+import { halosFor, pulses, isStill } from '../js/ui/hints.js';
+import * as THREE from '../vendor/three.module.min.js';
+import { updateBody, bodyDistance, describeShapes } from '../js/ui/body.js';
+import { CLEAR } from '../js/ui/studio.js';
+
+const q = new URLSearchParams(location.search);
+const BG = '#E8E3DA';
+let FPS = 20, W = 540, H = 620;
+const studio = await loadStudio(q.get('modell') || 'mann');
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+let cur = null;
+
+function open(id) {
+  const ex = EXERCISES.find((e) => e.id === id);
+  const a = ex.animation, plane = a.defaultView, data = a.views[plane];
+  const base = studio.baseFor(data.poses[a.intro.pose], plane, ex.position, data.prop);
+  const fr = framing(ex);
+  W = fr.width; H = fr.height; canvas.width = W; canvas.height = H;
+  // Ausschnitt: Ausgangsposition zuerst (bestimmt die Höhe der Sitzfläche), dann alle Haltungen der Bewegung. Das Fehlerbild zählt nicht mit.
+  const poses = [data.poses[a.intro.pose], ...Object.values(data.poses)];
+  const view = { canvas, ctx, plane, base, box: studio.frame(poses, plane, base, fr.focus), camera: CAMERAS[cameraOrder(ex)[0]], zoom: fr.zoom, bg: BG, pose: null, halos: null, arrows: null };
+  const loop = buildLoop(ex);
+  FPS = isStill(ex) ? 10 : 20;   // ohne Körperbewegung genügt die halbe Bildrate
+  cur = { ex, data, view, loop, frames: Math.round(loop.total * FPS), last: -1, first: null, motion: 0 };
+  return { frames: cur.frames, seconds: loop.total, fps: FPS, width: W, height: H };
+}
+function draw(t) {
+  const { ex, data, view, loop } = cur;
+  const { seg, index, raw, k } = sampleTimeline(loop, t);
+  const from = data.poses[seg.from], to = data.poses[seg.to];
+  if (index !== cur.last) { cur.last = index; view.arrows = seg.kind === 'move' && seg.track ? studio.trace(from, to, seg.track, view.plane, view.base) : null; }
+  view.pose = from === to ? from : lerpPose(from, to, k);
+  view.halos = halosFor(ex, seg, pulses(ex) ? breathLevel(seg, raw) : null);
+  studio.render(view);
+}
+/** Bilder n0 bis n1-1 als JPEG. Nebenbei wird gemessen, wie stark sich das Bild gegenüber dem ersten ändert. */
+function frames(n0, n1) {
+  const out = [];
+  for (let n = n0; n < n1; n++) {
+    draw(n / FPS);
+    const px = ctx.getImageData(0, 0, W, H).data;
+    if (!cur.first) cur.first = px;
+    else { let changed = 0; for (let i = 0; i < px.length; i += 16) if (Math.abs(px[i] - cur.first[i]) + Math.abs(px[i + 1] - cur.first[i + 1]) + Math.abs(px[i + 2] - cur.first[i + 2]) > 36) changed++; cur.motion = Math.max(cur.motion, changed / (px.length / 16)); }
+    out.push(canvas.toDataURL('image/jpeg', 0.92));
+  }
+  return out;
+}
+/** Standbild der Ausgangsposition, ohne Pfeile und Hervorhebung, im selben Ausschnitt wie der Film. */
+function still(which) {
+  const { ex, data, view } = cur;
+  const name = which === 'ende' ? endPose(ex) : ex.animation.intro.pose;
+  if (!name) return null;
+  Object.assign(view, { pose: data.poses[name], halos: null, arrows: null, bg: null });
+  studio.render(view);
+  view.bg = BG;
+  return canvas.toDataURL('image/webp', 0.86);
+}
+/** Ein einzelnes Bild zur Kontrolle: Zeitpunkt als Anteil 0..1 des Durchgangs. */
+function probe(id, part, kamera) { open(id); if (kamera && CAMERAS[kamera]) cur.view.camera = CAMERAS[kamera]; draw(cur.loop.total * part); return canvas.toDataURL('image/jpeg', 0.9); }
+/** Zur Kontrolle: jede Haltung, die im Ablauf angesteuert wird, als Bild, in der Reihenfolge des Ablaufs und mit dem Text des Schritts. */
+function posen(id, kamera) {
+  open(id);
+  if (kamera && CAMERAS[kamera]) cur.view.camera = CAMERAS[kamera];   // zur Kontrolle auch aus einer anderen Richtung
+  const { ex, data, view } = cur, seen = new Set(), out = [];
+  const shot = (name, text) => { if (seen.has(name)) return; seen.add(name); Object.assign(view, { pose: data.poses[name], halos: null, arrows: null }); studio.render(view); out.push({ name, text, img: canvas.toDataURL('image/jpeg', 0.88) }); };
+  shot(ex.animation.intro.pose, 'Ausgangsposition');
+  for (const ph of ex.animation.cycle) shot(ph.to, ph.caption || ph.cue || '');
+  return out;
+}
+/**
+ * Zur Kontrolle am fertigen 3D-Körper (nach allen Korrekturen des Studios): je Haltung die Beugung von Knie und Ellbogen in Grad
+ * und wie hoch der tiefste Punkt jedes Fußes über dem Boden ist (cm, bezogen auf 1,78 m Körpergröße).
+ */
+function masse(id) {
+  open(id);
+  const { ex, data, view } = cur, rig = studio.rig, seen = new Set(), out = [];
+  const V3 = rig.root.position.constructor;
+  const P = (b) => b.getWorldPosition(new V3());
+  const bend = (a, b, c) => Math.round(180 - P(a).sub(P(b)).angleTo(P(c).sub(P(b))) * 180 / Math.PI);
+  const cm = 178 / rig.height;
+  const one = (name, text) => {
+    if (seen.has(name)) return; seen.add(name);
+    studio.solve(data.poses[name], view.plane, view.base); rig.avatar.updateMatrixWorld(true);
+    const row = { name, text };
+    for (const S of ['L', 'R']) {
+      const l = rig[S];
+      row['knie' + S] = bend(l.th, l.sh, l.ft); row['ellb' + S] = bend(l.ua, l.fa, l.hand);
+      let low = Infinity;
+      for (const c of rig.contacts) if (c.bone === l.ft || c.bone === l.toe) low = Math.min(low, c.bone.localToWorld(c.local.clone()).y - (c.radius || 0));
+      row['fuss' + S] = Math.round((low - view.base.floorY) * cm * 10) / 10;
+    }
+    out.push(row);
+  };
+  one(ex.animation.intro.pose, 'Ausgangsposition');
+  for (const ph of ex.animation.cycle) one(ph.to, ph.caption || ph.cue || '');
+  return out;
+}
+/** Für Messungen von außen: eine Haltung einstellen und Gelenkpositionen (cm) zurückgeben. */
+function gelenke(id, name) {
+  open(id);
+  const { data, view } = cur, rig = studio.rig, V3 = rig.root.position.constructor;
+  studio.solve(data.poses[name], view.plane, view.base); rig.avatar.updateMatrixWorld(true);
+  const at = (b) => { const p = b.getWorldPosition(new V3()); return [p.x, p.y - view.base.floorY, p.z].map((v) => Math.round(v * 1000) / 10); };
+  const out = { becken: at(rig.pelvisBone), wandZ: view.base.wallZ == null ? null : Math.round(view.base.wallZ * 1000) / 10 };
+  const named = (n) => { let hit = null; rig.avatar.traverse((o) => { if (!hit && o.isBone && o.name.replace(/^Bip01_?/, '') === n) hit = o; }); return hit; };
+  const head = named('Head'); if (head) out.kopf = at(head);
+  for (const S of ['L', 'R']) { const l = rig[S]; out[S] = { huefte: at(l.th), knie: at(l.sh), knoechel: at(l.ft), zehen: at(l.toe), schulter: at(l.ua), ellbogen: at(l.fa), hand: at(l.hand) }; }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Durchdringung: Greift ein Arm oder eine Hand im Lauf der Bewegung durch ein anderes Körperteil oder durch ein Requisit?
+// Die Körperform kommt aus dem Netz des Modells: Für jeden Knochen die Punkte, die an ihm hängen, in Knochen-Koordinaten.
+// Entlang der längsten Ausdehnung in Scheiben geschnitten, je Scheibe eine Ellipse. Ein Messpunkt des Arms liegt „im“ Körperteil,
+// wenn er in der Ellipse seiner Scheibe liegt; die Tiefe ist der Abstand zur Oberfläche plus die halbe Dicke des Arms an der Stelle.
+/**
+ * Geht den ganzen Bewegungsdurchgang in kleinen Schritten durch und meldet je Arm und Körperteil die tiefste Durchdringung in cm.
+ * Messpunkte am Arm: Ellbogen, zwei Punkte am Unterarm, Handgelenk, alle Fingergelenke; jeweils mit der halben Dicke an der Stelle.
+ */
+function durch(id, step = 0.1) {
+  open(id);
+  const { data, view, loop } = cur, rig = studio.rig, cm = 178 / rig.height, info = { part: null };   // Meter -> cm (178 cm Körpergröße)
+  draw(0);                                             // stellt auch Hocker, Wand und Holm an ihren Platz
+  const hits = new Map(), W = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), box = new THREE.Box3();
+  const note = (key, depth, t, seg) => { const h = hits.get(key); if (!h || depth > h.depth) hits.set(key, { key, depth: Math.round(depth * 10) / 10, t: Math.round(t * 10) / 10, part: Math.round(t / loop.total * 1000) / 1000, to: seg.to }); };
+  const fingers = { L: [], R: [] };
+  for (const S of ['L', 'R']) rig[S].hand.traverse((b) => { if (b.isBone && b !== rig[S].hand) fingers[S].push(b); });
+  const grip = (pose, S) => pose.grip === true || (typeof pose.grip === 'string' && pose.grip.includes(S));
+  for (let t = 0; t < loop.total; t += step) {
+    const { seg, k } = sampleTimeline(loop, t);
+    const from = data.poses[seg.from], to = data.poses[seg.to];
+    const pose = from === to ? from : lerpPose(from, to, k);
+    studio.solve(pose, view.plane, view.base); rig.avatar.updateMatrixWorld(true);
+    updateBody(rig.body);
+    for (const S of ['L', 'R']) {
+      const l = rig[S], side = S === 'L' ? 'links' : 'rechts';
+      if (CLEAR.last[S] >= 12) note(`Arm ${side} weicht aus (Grad)`, CLEAR.last[S], t, seg);
+      const E = l.fa.getWorldPosition(new THREE.Vector3()), H = l.hand.getWorldPosition(new THREE.Vector3());
+      const probes = [['Ellbogen', E, 3.3], ['Unterarm', E.clone().lerp(H, 0.35), 3.2], ['Unterarm', E.clone().lerp(H, 0.7), 2.8], ['Handgelenk', H, 2.3]];
+      for (const b of fingers[S]) probes.push(['Hand', b.getWorldPosition(new THREE.Vector3()), 1.0]);
+      for (const [what, p, rad] of probes) {
+        const sd0 = bodyDistance(rig.body, p, null, info);
+        if (sd0 !== null) {
+          const sd = sd0 * cm, depth = rad - sd;
+          // der Oberarm liegt am Rumpf an
+          if (depth > 0 && !(what === 'Ellbogen' && info.part?.kind === 'rumpf' && sd > rad - 3)) note(`${what} ${side} in ${info.part?.label || 'Körper'}`, depth, t, seg);
+        }
+        // Eine flach stützende Hand drückt mit den Fingern leicht in Matte oder Wand: bis 2,5 cm zählt das als Auflage.
+        const stuetzt = view.base.hand && grip(pose, S) ? 2.5 : 0;
+        const fl = (view.base.floorY - p.y) * cm + rad;
+        if (fl > stuetzt) note(`${what} ${side} im Boden`, fl, t, seg);
+        if (view.base.wallZ != null && studio.props.wall.visible) { const d = (p.z - view.base.wallZ) * cm + rad * 0.6; if (d > stuetzt) note(`${what} ${side} in der Wand`, d, t, seg); }
+        if (studio.props.stool.visible) { box.setFromObject(studio.props.stool.userData.seat); if (box.containsPoint(p)) note(`${what} ${side} im Hocker`, Math.min(box.max.y - p.y, box.max.x - p.x, p.x - box.min.x) * cm + rad * 0.6, t, seg); }
+        if (studio.props.rail.visible && !grip(pose, S)) { box.setFromObject(studio.props.rail.userData.bar); if (box.distanceToPoint(p) * cm < rad * 0.5) note(`${what} ${side} im Holm`, rad, t, seg); }
+      }
+    }
+  }
+  return [...hits.values()].sort((a, b) => b.depth - a.depth);
+}
+/** Zur Fehlersuche: Welche Hüllen berührt oder durchdringt ein Arm in einer Haltung (ohne Freistellen)? Abstände in cm. */
+function kontakt(id, name, S = 'L', roh = true) {
+  open(id);
+  const { data, view } = cur, rig = studio.rig, cm = 178 / rig.height, was = CLEAR.off, info = { part: null };
+  CLEAR.log = roh ? null : []; CLEAR.off = roh; studio.solve(data.poses[name], view.plane, view.base); if (CLEAR.log) { console.log(CLEAR.log.join('\n')); CLEAR.log = null; } rig.avatar.updateMatrixWorld(true); CLEAR.off = was;
+  if (!roh) console.log('Korrektur in Grad', JSON.stringify(CLEAR.last));
+  updateBody(rig.body);
+  const l = rig[S], out = [], n = new THREE.Vector3();
+  const pts = [['Ellbogen', l.fa], ['Handgelenk', l.hand], ...l.fingers.map((b) => [b.name.replace(/^Bip01_?/, ''), b])];
+  for (const [what, b] of pts) {
+    const p = b.getWorldPosition(new THREE.Vector3()), sd = bodyDistance(rig.body, p, n, info);
+    out.push(`${what} [${p.toArray().map((x, i) => Math.round((i === 1 ? x - view.base.floorY : x) * cm * 10) / 10)}]: ${sd === null ? 'frei' : `${info.part?.label} ${Math.round(sd * cm * 10) / 10} (${n.toArray().map((x) => Math.round(x * 10) / 10)})`}`);
+  }
+  return out;
+}
+/** Zur Fehlersuche: Zeigen die Normalen des verformten Netzes nach außen? Anteil je Körperteil. */
+function normalen() {
+  const body = studio.rig.body; updateBody(body);
+  const sum = body.parts.map(() => [0, 0, 0, 0]);
+  for (let i = 0; i < body.total; i++) { const q = body.part[i]; if (q < 0) continue; sum[q][0] += body.P[i * 3]; sum[q][1] += body.P[i * 3 + 1]; sum[q][2] += body.P[i * 3 + 2]; sum[q][3]++; }
+  const out = body.parts.map((p) => ({ label: p.label, n: 0, aussen: 0 }));
+  for (let i = 0; i < body.total; i++) { const q = body.part[i]; if (q < 0) continue; const c = sum[q]; const d = (body.P[i * 3] - c[0] / c[3]) * body.N[i * 3] + (body.P[i * 3 + 1] - c[1] / c[3]) * body.N[i * 3 + 1] + (body.P[i * 3 + 2] - c[2] / c[3]) * body.N[i * 3 + 2]; out[q].n++; if (d > 0) out[q].aussen++; }
+  return out.map((o) => `${o.label}: ${o.aussen}/${o.n}`).join(', ') + ' | Netze: ' + body.meshes.map((m) => m.n + ' det ' + m.o.bindMatrix.determinant().toFixed(3)).join('; ');
+}
+/** Zur Kontrolle der Körperhüllen: Maße in cm. */
+function formen() { updateBody(studio.rig.body); return describeShapes(studio.rig.body.shapes, 178 / studio.rig.height); }
+/** Zum Vergleich: Arme ohne Freistellen zeigen (true) oder mit (false). */
+function roh(on) { CLEAR.off = !!on; }
+window.film = { ids: EXERCISES.map((e) => e.id), open, frames, still, probe, posen, masse, gelenke, durch, formen, roh, kontakt, normalen, sitz: () => { open('schultern-heben-senken'); draw(0); const b = new THREE.Box3().setFromObject(studio.props.stool.userData.seat); return JSON.stringify([b.min.toArray(), b.max.toArray(), cur.view.base.seat, cur.view.base.pelvis.toArray()]); }, motion: () => cur.motion };
+</script>
+</body>
+</html>

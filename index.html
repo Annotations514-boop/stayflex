@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de" data-kontrast="normal" data-schrift="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay Flex</title>
+<meta name="claude:search" content="Stay Flex ist eine deutschsprachige App für kurze, ruhige Bewegungseinheiten von zwei bis zehn Minuten im Alltag. Man startet die Empfehlung des Tages, eine kurze Einheit oder ein Alltagsprogramm, stöbert in der Übungsbibliothek und sieht den eigenen Verlauf; eine realistische 3D-Figur zeigt jede Bewegung. Ruhige, editoriale Gestaltung: warmes Papierweiß, große Serifen-Überschriften, ein dunkles Beerenrot als Akzent. Beweglichkeit, Bewegungspause, Atem- und Entspannungsübungen.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F2124">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='%23743B50'/%3E%3Cpath d='M15 14.5A20.5 20.5 0 0 1 31.6 22.6' fill='none' stroke='%23F7F5F0' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='15' cy='35' r='3.3' fill='%23F7F5F0'/%3E%3Ccircle cx='34.6' cy='28.6' r='4.6' fill='%23D9B9B8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<!-- Die Module der Oberfläche parallel laden. Die 3D-Bibliothek (vendor/, js/ui/studio.js) fehlt hier mit Absicht: Sie wird erst nach dem ersten Bild geholt. -->
+<link rel="modulepreload" href="js/core/alternatives.js">
+<link rel="modulepreload" href="js/core/bodymap.js">
+<link rel="modulepreload" href="js/core/catalog.js">
+<link rel="modulepreload" href="js/core/composer.js">
+<link rel="modulepreload" href="js/core/dates.js">
+<link rel="modulepreload" href="js/core/progress.js">
+<link rel="modulepreload" href="js/core/report.js">
+<link rel="modulepreload" href="js/core/rig.js">
+<link rel="modulepreload" href="js/core/safety.js">
+<link rel="modulepreload" href="js/core/state.js">
+<link rel="modulepreload" href="js/core/timeline.js">
+<link rel="modulepreload" href="js/data/bodypoints.js">
+<link rel="modulepreload" href="js/data/exercises.js">
+<link rel="modulepreload" href="js/data/knowledge.js">
+<link rel="modulepreload" href="js/data/poses.js">
+<link rel="modulepreload" href="js/data/programs.js">
+<link rel="modulepreload" href="js/data/texts.js">
+<link rel="modulepreload" href="js/services/export.js">
+<link rel="modulepreload" href="js/services/signals.js">
+<link rel="modulepreload" href="js/services/storage.js">
+<link rel="modulepreload" href="js/services/voice.js">
+<link rel="modulepreload" href="js/ui/bodyfigure.js">
+<link rel="modulepreload" href="js/ui/cameras.js">
+<link rel="modulepreload" href="js/core/audit.js">
+<link rel="modulepreload" href="js/data/films.js">
+<link rel="modulepreload" href="js/data/guide.js">
+<link rel="modulepreload" href="js/data/kraft.js">
+<link rel="modulepreload" href="js/ui/screens/kraft.js">
+<link rel="modulepreload" href="js/ui/hints.js">
+<link rel="modulepreload" href="js/ui/cards.js">
+<link rel="modulepreload" href="js/ui/components.js">
+<link rel="modulepreload" href="js/ui/dom.js">
+<link rel="modulepreload" href="js/ui/figure.js">
+<link rel="modulepreload" href="js/ui/forms.js">
+<link rel="modulepreload" href="js/ui/icons.js">
+<link rel="modulepreload" href="js/ui/launch.js">
+<link rel="modulepreload" href="js/ui/player.js">
+<link rel="modulepreload" href="js/ui/screens/admin.js">
+<link rel="modulepreload" href="js/ui/screens/bodymap.js">
+<link rel="modulepreload" href="js/ui/screens/checkin.js">
+<link rel="modulepreload" href="js/ui/screens/home.js">
+<link rel="modulepreload" href="js/ui/screens/library.js">
+<link rel="modulepreload" href="js/ui/screens/me.js">
+<link rel="modulepreload" href="js/ui/screens/onboarding.js">
+<link rel="modulepreload" href="js/ui/screens/plan.js">
+<link rel="modulepreload" href="js/ui/screens/progress.js">
+<link rel="modulepreload" href="js/ui/screens/knowledge.js">
+<link rel="modulepreload" href="js/ui/screens/menu.js">
+<link rel="modulepreload" href="js/ui/screens/session.js">
+<link rel="modulepreload" href="js/ui/screens/settings.js">
+</head>
+<body>
+<div id="app">
+  <!-- Sofort sichtbares Gerüst, bis die App übernimmt -->
+  <header class="kopfzeile"><div class="kopf-marke"><span class="wortmarke">Stay Flex</span></div></header>
+  <main class="lade" aria-busy="true">
+    <div class="spalte"><p class="ueber">Einen Moment</p><div class="lade-block lade-titel"></div><div class="lade-block lade-bild"></div><div class="lade-block lade-knopf"></div></div>
+    <noscript><p>Stay Flex braucht JavaScript. Bitte schalte es in deinem Browser ein.</p></noscript>
+  </main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

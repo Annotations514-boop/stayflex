@@ -1,0 +1,688 @@
+{
+ "atem-ruhe-sitz": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 113,
+  "motion": 9.25
+ },
+ "koerperreise-sitz": {
+  "seconds": 55,
+  "frames": 550,
+  "fps": 10,
+  "kb": 468,
+  "motion": 8.66
+ },
+ "nacken-neigen": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 185,
+  "motion": 6.08
+ },
+ "schultern-heben-senken": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 103,
+  "motion": 9.32
+ },
+ "schultern-kreisen": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 101,
+  "motion": 10.55
+ },
+ "arme-vor-heben": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 150,
+  "motion": 8.77
+ },
+ "ellbogen-zurueck": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 100,
+  "motion": 7.01
+ },
+ "becken-kippen-sitz": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 117,
+  "motion": 9.31
+ },
+ "ruecken-rund-lang-sitz": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 137,
+  "motion": 11.67
+ },
+ "seitneigung-sitz": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 239,
+  "motion": 11.53
+ },
+ "ferse-schieben-liegen": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 232,
+  "motion": 8.16
+ },
+ "knie-heben-sitz": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 118,
+  "motion": 5.87
+ },
+ "knie-strecken-sitz": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 227,
+  "motion": 6.62
+ },
+ "fuesse-wippen-sitz": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 125,
+  "motion": 7.33
+ },
+ "gewicht-verlagern-stand": {
+  "seconds": 14,
+  "frames": 280,
+  "fps": 20,
+  "kb": 187,
+  "motion": 14.71
+ },
+ "kopf-drehen": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 168,
+  "motion": 4.13
+ },
+ "kopf-nicken": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 100,
+  "motion": 5.87
+ },
+ "schulterblaetter-zusammen": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 97,
+  "motion": 9.94
+ },
+ "arme-seitlich-heben": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 123,
+  "motion": 6.24
+ },
+ "ellbogen-beugen": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 110,
+  "motion": 5.03
+ },
+ "arme-pendeln": {
+  "seconds": 5,
+  "frames": 100,
+  "fps": 20,
+  "kb": 90,
+  "motion": 6.09
+ },
+ "oberkoerper-drehen-sitz": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 222,
+  "motion": 7.38
+ },
+ "vorbeuge-sitz": {
+  "seconds": 11,
+  "frames": 220,
+  "fps": 20,
+  "kb": 158,
+  "motion": 15.14
+ },
+ "wadenheben-stand": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 105,
+  "motion": 10.83
+ },
+ "mini-kniebeuge-stand": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 118,
+  "motion": 11.98
+ },
+ "bein-abspreizen-stand": {
+  "seconds": 14,
+  "frames": 280,
+  "fps": 20,
+  "kb": 215,
+  "motion": 10.26
+ },
+ "marschieren-stand": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 146,
+  "motion": 6.33
+ },
+ "knie-fallen-liegen": {
+  "seconds": 20,
+  "frames": 400,
+  "fps": 20,
+  "kb": 249,
+  "motion": 6.78
+ },
+ "atem-liegen": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 93,
+  "motion": 5.75
+ },
+ "atem-lang-aus": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 111,
+  "motion": 9.25
+ },
+ "schultern-fallen-lassen": {
+  "seconds": 14,
+  "frames": 280,
+  "fps": 20,
+  "kb": 127,
+  "motion": 9.32
+ },
+ "bauchspannung-1": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 113,
+  "motion": 4.46
+ },
+ "bauchspannung-2": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 235,
+  "motion": 8.93
+ },
+ "bauchspannung-3": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 230,
+  "motion": 9.13
+ },
+ "deadbug-1": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 250,
+  "motion": 8.91
+ },
+ "deadbug-2": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 209,
+  "motion": 7.78
+ },
+ "deadbug-3": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 246,
+  "motion": 8.13
+ },
+ "plank-1": {
+  "seconds": 20,
+  "frames": 400,
+  "fps": 20,
+  "kb": 223,
+  "motion": 17.59
+ },
+ "plank-2": {
+  "seconds": 19,
+  "frames": 380,
+  "fps": 20,
+  "kb": 193,
+  "motion": 15.98
+ },
+ "plank-3": {
+  "seconds": 20,
+  "frames": 400,
+  "fps": 20,
+  "kb": 216,
+  "motion": 11.79
+ },
+ "rumpfsitz-1": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 125,
+  "motion": 11.52
+ },
+ "rumpfsitz-2": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 138,
+  "motion": 12.93
+ },
+ "rumpfsitz-3": {
+  "seconds": 20,
+  "frames": 400,
+  "fps": 20,
+  "kb": 232,
+  "motion": 17.02
+ },
+ "bruecke-1": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 98,
+  "motion": 10.04
+ },
+ "bruecke-2": {
+  "seconds": 13,
+  "frames": 260,
+  "fps": 20,
+  "kb": 149,
+  "motion": 15.35
+ },
+ "bruecke-3": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 242,
+  "motion": 17.22
+ },
+ "gesaess-1": {
+  "seconds": 14,
+  "frames": 280,
+  "fps": 20,
+  "kb": 141,
+  "motion": 5.3
+ },
+ "gesaess-2": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 172,
+  "motion": 5.66
+ },
+ "gesaess-3": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 198,
+  "motion": 10.05
+ },
+ "birddog-1": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 263,
+  "motion": 7.42
+ },
+ "birddog-2": {
+  "seconds": 24,
+  "frames": 480,
+  "fps": 20,
+  "kb": 285,
+  "motion": 6.96
+ },
+ "birddog-3": {
+  "seconds": 30,
+  "frames": 600,
+  "fps": 20,
+  "kb": 323,
+  "motion": 6.96
+ },
+ "beckenhalt-1": {
+  "seconds": 14,
+  "frames": 280,
+  "fps": 20,
+  "kb": 210,
+  "motion": 9.76
+ },
+ "beckenhalt-2": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 241,
+  "motion": 9.97
+ },
+ "beckenhalt-3": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 242,
+  "motion": 9.97
+ },
+ "rueckenheben-1": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 67,
+  "motion": 4.45
+ },
+ "rueckenheben-2": {
+  "seconds": 11,
+  "frames": 220,
+  "fps": 20,
+  "kb": 89,
+  "motion": 7.65
+ },
+ "rueckenheben-3": {
+  "seconds": 11,
+  "frames": 220,
+  "fps": 20,
+  "kb": 85,
+  "motion": 6.48
+ },
+ "rudern-1": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 143,
+  "motion": 11.06
+ },
+ "rudern-2": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 159,
+  "motion": 11.12
+ },
+ "rudern-3": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 116,
+  "motion": 6.26
+ },
+ "wandliegestuetz-1": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 87,
+  "motion": 14.02
+ },
+ "wandliegestuetz-2": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 93,
+  "motion": 14.88
+ },
+ "wandliegestuetz-3": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 106,
+  "motion": 14.96
+ },
+ "nackenhalt-1": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 86,
+  "motion": 3.79
+ },
+ "nackenhalt-2": {
+  "seconds": 13,
+  "frames": 260,
+  "fps": 20,
+  "kb": 113,
+  "motion": 3.79
+ },
+ "haltung-1": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 104,
+  "motion": 5.54
+ },
+ "haltung-2": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 125,
+  "motion": 9.09
+ },
+ "haltung-3": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 114,
+  "motion": 8.58
+ },
+ "kniebeuge-1": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 135,
+  "motion": 15.22
+ },
+ "kniebeuge-2": {
+  "seconds": 8,
+  "frames": 160,
+  "fps": 20,
+  "kb": 153,
+  "motion": 19.09
+ },
+ "kniebeuge-3": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 164,
+  "motion": 19.09
+ },
+ "aufstehen-1": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 223,
+  "motion": 17.93
+ },
+ "aufstehen-2": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 202,
+  "motion": 18.37
+ },
+ "aufstehen-3": {
+  "seconds": 15,
+  "frames": 300,
+  "fps": 20,
+  "kb": 235,
+  "motion": 18.37
+ },
+ "wadenheben-1": {
+  "seconds": 7,
+  "frames": 140,
+  "fps": 20,
+  "kb": 99,
+  "motion": 10.98
+ },
+ "wadenheben-2": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 115,
+  "motion": 10.98
+ },
+ "wadenheben-3": {
+  "seconds": 31,
+  "frames": 620,
+  "fps": 20,
+  "kb": 433,
+  "motion": 12.04
+ },
+ "beinheben-1": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 244,
+  "motion": 9.19
+ },
+ "beinheben-2": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 278,
+  "motion": 9.34
+ },
+ "beinheben-3": {
+  "seconds": 26,
+  "frames": 520,
+  "fps": 20,
+  "kb": 301,
+  "motion": 9.34
+ },
+ "gleichgewicht-1": {
+  "seconds": 20,
+  "frames": 400,
+  "fps": 20,
+  "kb": 174,
+  "motion": 5.61
+ },
+ "gleichgewicht-2": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 246,
+  "motion": 6.38
+ },
+ "gleichgewicht-3": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 217,
+  "motion": 6.72
+ },
+ "beugeziehen-1": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 164,
+  "motion": 16.45
+ },
+ "beugeziehen-2": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 174,
+  "motion": 17.02
+ },
+ "beugeziehen-3": {
+  "seconds": 11,
+  "frames": 220,
+  "fps": 20,
+  "kb": 194,
+  "motion": 18.81
+ },
+ "koordination-1": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 218,
+  "motion": 10.51
+ },
+ "koordination-2": {
+  "seconds": 14,
+  "frames": 280,
+  "fps": 20,
+  "kb": 255,
+  "motion": 11.6
+ },
+ "koordination-3": {
+  "seconds": 18,
+  "frames": 360,
+  "fps": 20,
+  "kb": 278,
+  "motion": 11.6
+ },
+ "vierfuessler-1": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 119,
+  "motion": 17.57
+ },
+ "vierfuessler-2": {
+  "seconds": 10,
+  "frames": 200,
+  "fps": 20,
+  "kb": 154,
+  "motion": 23.73
+ },
+ "standwaage-1": {
+  "seconds": 16,
+  "frames": 320,
+  "fps": 20,
+  "kb": 194,
+  "motion": 8.91
+ },
+ "standwaage-2": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 336,
+  "motion": 16.28
+ },
+ "standwaage-3": {
+  "seconds": 22,
+  "frames": 440,
+  "fps": 20,
+  "kb": 381,
+  "motion": 19.53
+ },
+ "buecken-1": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 125,
+  "motion": 15.54
+ },
+ "buecken-2": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 134,
+  "motion": 15.95
+ },
+ "buecken-3": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 156,
+  "motion": 18.28
+ }
+}
