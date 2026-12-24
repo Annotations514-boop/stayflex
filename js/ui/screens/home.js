@@ -30,7 +30,12 @@ export function homeScreen(app) {
   kids.push(h('div', { class: 'gruss' },
     h('p', { class: 'ueber' }, formatDay(today)),
     h('h1', {}, name ? `${GREETING[app.slot()]}, ${name}` : GREETING[app.slot()]),
-    h('button', { type: 'button', class: 'link leise', id: 'befinden', onClick: () => app.go('checkin') }, mood ? `Tagesform: ${mood}` : 'Wie geht es dir heute?')));
+    h('button', { type: 'button', class: 'befinden-karte', id: 'befinden', onClick: () => app.go('checkin') },
+      icon('koerper', 30),
+      h('span', { class: 'befinden-text' },
+        h('strong', {}, mood ? 'Deine Tagesform' : 'Wie geht es dir heute?'),
+        h('span', {}, mood || 'Schmerzen eintragen und am Körper zeigen')),
+      icon('pfeil', 22))));
 
   // Ruhetag: steht über allem anderen
   if (plan.kind === 'skip') {

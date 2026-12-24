@@ -17,11 +17,14 @@ function spark(series) {
   return svg;
 }
 
-export function bodymapScreen(app) {
-  const { state } = app;
+/**
+ * Die Figur zum Antippen mit Umschalter vorn/hinten. Steht auf der Körperkarte und direkt im Tagescheck-in.
+ * edit öffnet die Eingabe (Stärke, Art) zu einem Bereich.
+ */
+export function bodyPicker(app) {
   const today = app.today();
   const v = app.ui.karte || (app.ui.karte = { side: 'vorn', a: null, b: null });
-  const entries = entriesOn(state, today);
+  const entries = entriesOn(app.state, today);
   const byRegion = Object.fromEntries(entries.map((e) => [e.region, e]));
   const spots = REGIONS.filter((r) => r.side === v.side).map((r) => ({ ...r, level: byRegion[r.id]?.intensity || 0 }));
 
@@ -45,6 +48,24 @@ export function bodymapScreen(app) {
   const fig = bodyFigure({ side: v.side, spots, onPick: edit, label: `Körper von ${v.side}. Tippe auf einen Bereich, um Beschwerden zu markieren.` });
   app.onCleanup(() => fig.destroy());
 
+  const nodes = [
+    segmented({ id: 'kk-seite', label: 'Ansicht', value: v.side, options: [['vorn', 'Von vorn'], ['hinten', 'Von hinten']], onChange: (x) => { v.side = x; app.render(); } }),
+    h('div', { class: 'koerper-rahmen' }, fig.el,
+      h('span', { class: 'koerper-seite links', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'rechts' : 'links'),
+      h('span', { class: 'koerper-seite rechts', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'links' : 'rechts')),
+  ];
+  const list = entries.length ? h('ul', { class: 'bereich-liste', id: 'kk-liste' }, entries.map((e) => h('li', {},
+    h('button', { type: 'button', class: 'link', id: `kk-zeile-${e.region}`, onClick: () => edit(REGION_BY_ID[e.region]) }, REGION_BY_ID[e.region].name),
+    h('strong', {}, `${e.intensity} von 10${e.kind ? ' · ' + KIND_NAME[e.kind] : ''}`)))) : null;
+  return { nodes, list, entries };
+}
+
+export function bodymapScreen(app) {
+  const { state } = app;
+  const today = app.today();
+  const { nodes, list, entries } = bodyPicker(app);
+  const v = app.ui.karte;
+
   const dates = datesWithEntries(state);
   if (!v.b || !dates.includes(v.b)) v.b = dates[0] || null;
   if (!v.a || !dates.includes(v.a) || v.a === v.b) v.a = dates.find((d) => d !== v.b) || null;
@@ -59,15 +80,9 @@ export function bodymapScreen(app) {
     backBar('Zurück', () => app.back('ich')),
     h('h1', {}, 'Körperkarte'),
     h('p', {}, 'Tippe auf die Stelle, an der du etwas spürst.'),
-    segmented({ id: 'kk-seite', label: 'Ansicht', value: v.side, options: [['vorn', 'Von vorn'], ['hinten', 'Von hinten']], onChange: (x) => { v.side = x; app.render(); } }),
-    h('div', { class: 'koerper-rahmen' }, fig.el,
-      h('span', { class: 'koerper-seite links', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'rechts' : 'links'),
-      h('span', { class: 'koerper-seite rechts', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'links' : 'rechts')),
+    ...nodes,
     section(`Heute markiert (${entries.length})`,
-      entries.length ? h('ul', { class: 'bereich-liste', id: 'kk-liste' }, entries.map((e) => h('li', {},
-        h('button', { type: 'button', class: 'link', id: `kk-zeile-${e.region}`, onClick: () => edit(REGION_BY_ID[e.region]) }, REGION_BY_ID[e.region].name),
-        h('strong', {}, `${e.intensity} von 10${e.kind ? ' · ' + KIND_NAME[e.kind] : ''}`))))
-        : h('p', { class: 'leer' }, 'Noch nichts markiert.'),
+      list || h('p', { class: 'leer' }, 'Noch nichts markiert.'),
       entries.length ? h('p', { class: 'klein' }, 'Markierte Bereiche schont Stay Flex heute: ab Stärke 4 werden sie ausgelassen, darunter nur sehr sanft bewegt.') : null),
     section('Verlauf, 30 Tage',
       frequent.length ? h('ul', { class: 'bereich-liste verlauf-liste', id: 'kk-verlauf' }, frequent.map((f) => h('li', {},

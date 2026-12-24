@@ -207,7 +207,10 @@ select.feld { appearance: none; background-image: linear-gradient(45deg, transpa
 /* ---------- Heute */
 .gruss { display: grid; gap: .3rem; padding-top: .3rem; justify-items: start; }
 .gruss h1 { font-size: 2.45rem; }
-.gruss .link { padding: .2rem 0; min-height: 2.3rem; }
+.befinden-karte { justify-self: stretch; display: flex; align-items: center; gap: .9rem; margin-top: .7rem; margin-bottom: 1.4rem; padding: 1rem 1.1rem; border: 0; border-radius: var(--r); background: var(--akzent-2); color: var(--tinte); text-align: left; }
+.befinden-text { flex: 1; display: grid; line-height: 1.3; }
+.befinden-text strong { font-size: 1.2rem; letter-spacing: -.01em; }
+.befinden-text span { font-size: .9rem; }
 .spalte.start > .gruss { margin-bottom: -1.2rem; }
 .held { display: grid; gap: .9rem; }
 .held-karte { display: flex; flex-direction: column; height: clamp(15.5rem, calc(100dvh - 23.2rem), 34rem); border-radius: var(--r); overflow: hidden; background: var(--buehne); }
@@ -562,3 +565,13 @@ h2 { font-size: 1.32rem; line-height: 1.15; }
 
 /* Graphit: Die serifenlose Schrift läuft breiter. Kleiner gesetzt, damit der Film darüber seine Höhe behält. */
 .ansage .schritt-text { font-size: 1.08rem; line-height: 1.22; min-height: 2.44em; }
+
+/* Tagescheck-in mit Körperfigur: am breiten Bildschirm Fragen links, Figur rechts. */
+.ci-spalte { display: grid; gap: .5rem; align-content: start; min-width: 0; }
+@media (min-width: 60rem) {
+  .vollseite.checkin { max-width: 62rem; }
+  .checkin .vollseite-inhalt { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+  .checkin .vollseite-inhalt > h1 { grid-column: 1 / -1; }
+  .checkin .ci-spalte > .frage-titel:first-child { margin-top: 0; }
+  .checkin .koerper-rahmen { width: min(100%, 19rem, calc(52dvh * 400 / 820)); }
+}

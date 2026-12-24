@@ -431,7 +431,7 @@ def koerperkarte_markieren_schonen_vergleichen(c):
     assert gate['blockedAreas'] == ['huefte'] and gate['gentleAreas'] == ['ruecken'] and gate['mode'] == 'sanft', gate
     pg.click('#kk-zeile-ruecken-unten'); pg.click('#kk-entfernen'); pg.wait_for_timeout(200)
     assert not any(e['region'] == 'ruecken-unten' and e['date'] == TODAY for e in saved(pg)['bodymap'])
-    go(pg, 'checkin'); assert '1 Bereich markiert' in pg.text_content('#ci-koerperkarte')
+    go(pg, 'checkin'); pg.wait_for_selector('#kk-liste'); assert pg.query_selector('#kk-seite-0') and 'von 10' in pg.text_content('#kk-liste')
     go(pg, 'heute'); pg.wait_for_selector('#start')
     items = pg.evaluate("""async () => { const { todaysPlan } = await import('./js/ui/launch.js'); return todaysPlan(window.__mova).plan.items.map((i) => window.__mova.ex(i.id).areas); }""")
     assert items and all('huefte' not in a for a in items), items
