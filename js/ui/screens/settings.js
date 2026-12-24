@@ -77,7 +77,7 @@ export function settingsScreen(app) {
         { text: 'Abbrechen', kind: 'leise', onClick: () => app.closeDialog() },
         { text: 'Alles löschen', kind: 'warn', onClick: () => { app.closeDialog(); app.ui = { ...app.emptyUi(), route: { name: 'onboarding', params: {} } }; app.storage.clear(); app.state = defaultState(); app.render({ fresh: true }); } }] }), { id: 'daten-loeschen', kind: 'warn' })),
 
-    h('p', { class: 'klein fuss' }, `Stay Flex 2.3.1. ${TXT.hinweisKeinErsatz} Figuren: Microsoft Rocketbox (MIT-Lizenz). Darstellung: three.js (MIT-Lizenz).`));
+    h('p', { class: 'klein fuss' }, TXT.hinweisKeinErsatz));
 }
 
 export function anamneseScreen(app) {
