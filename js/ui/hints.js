@@ -7,6 +7,7 @@
 export const HALO = {
   nacken: { r: 0.15, spots: [['Neck']] },
   schultern: { r: 0.13, spots: [['L_UpperArm'], ['R_UpperArm']] },
+  schulterL: { r: 0.13, spots: [['L_UpperArm']] },
   arme: { r: 0.12, spots: [['L_Forearm'], ['R_Forearm']] },
   ruecken: { r: 0.2, spots: [['Spine1']] },
   'ruecken-oben': { r: 0.18, spots: [['Spine2']] },

@@ -316,8 +316,8 @@ button.punkt.leicht { color: var(--akzent); }
 button.punkt.mittel::before { background: var(--akzent); opacity: .78; } button.punkt.stark::before { background: var(--akzent); width: 2.3rem; height: 2.3rem; }
 button.punkt span { position: relative; }
 .koerper-rahmen { position: relative; width: min(100%, 19rem, calc(58dvh * 400 / 820)); margin: 0 auto; }
-.koerper-seite { position: absolute; bottom: .8rem; font-size: .7rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--grau); }
-.koerper-seite.links { left: .9rem; } .koerper-seite.rechts { right: .9rem; }
+.koerper-seite { position: absolute; top: .7rem; padding: .2rem .65rem; border-radius: 99px; background: var(--tinte); color: var(--grund); font-size: .85rem; font-weight: 650; pointer-events: none; }
+.koerper-seite.links { left: .7rem; } .koerper-seite.rechts { right: .7rem; }
 .uebung-training { display: grid; gap: .9rem; margin-top: .2rem; }
 .timer-zeile { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .timer { font-size: 3.5rem; line-height: .95; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }

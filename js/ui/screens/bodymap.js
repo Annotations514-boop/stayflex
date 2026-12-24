@@ -51,8 +51,8 @@ export function bodyPicker(app) {
   const nodes = [
     segmented({ id: 'kk-seite', label: 'Ansicht', value: v.side, options: [['vorn', 'Von vorn'], ['hinten', 'Von hinten']], onChange: (x) => { v.side = x; app.render(); } }),
     h('div', { class: 'koerper-rahmen' }, fig.el,
-      h('span', { class: 'koerper-seite links', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'rechts' : 'links'),
-      h('span', { class: 'koerper-seite rechts', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'links' : 'rechts')),
+      h('span', { class: 'koerper-seite links', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'Rechts' : 'Links'),
+      h('span', { class: 'koerper-seite rechts', 'aria-hidden': 'true' }, v.side === 'vorn' ? 'Links' : 'Rechts')),
   ];
   const list = entries.length ? h('ul', { class: 'bereich-liste', id: 'kk-liste' }, entries.map((e) => h('li', {},
     h('button', { type: 'button', class: 'link', id: `kk-zeile-${e.region}`, onClick: () => edit(REGION_BY_ID[e.region]) }, REGION_BY_ID[e.region].name),

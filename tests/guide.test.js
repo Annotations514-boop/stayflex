@@ -88,7 +88,7 @@ test('Qualitätsprüfung: nur vollständig aufbereitete Übungen erscheinen in d
   assert.deepEqual(failed.map((e) => e.id), ['koerperreise-sitz']);
   assert.deepEqual(auditExercise(failed[0]).missing, ['Bewegung im Film erkennbar']);
   assert.equal(active.length, EXERCISES.length - 1);
-  assert.equal(active.length - kraft, 30);
+  assert.equal(active.length - kraft, 33);
   assert.ok(!active.some((e) => e.id === 'koerperreise-sitz'));
   assert.ok(allExercises(state).some((e) => e.id === 'koerperreise-sitz'), 'In der Verwaltung bleibt sie sichtbar');
   for (const e of active) {

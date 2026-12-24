@@ -663,6 +663,92 @@ export const EXERCISES = [
   }),
 
   ex({
+    id: 'tischgleiten', name: 'Hände auf dem Tisch gleiten lassen', category: 'schultern', also: ['arme', 'mobilitaet'],
+    equipment: ['Ein stabiler Stuhl ohne Rollen', 'Ein Tisch', 'Ein Tuch unter den Händen'],
+    description: 'Die Hände liegen auf einem Tuch auf dem Tisch. Du lehnst dich nach vorn und schiebst sie dabei mit. Der Tisch trägt die Arme.',
+    goal: 'Die Schultern bewegen, ohne die Arme selbst heben zu müssen.',
+    startPosition: 'Setz dich aufrecht vor einen Tisch. Die Unterarme und Hände liegen auf der Tischplatte, die Daumen zeigen nach oben. Ein Tuch darunter lässt sie leichter gleiten.',
+    steps: ['Lehne dich langsam nach vorn und lass die Hände über den Tisch gleiten.', 'Bleib kurz dort. Die Arme bleiben auf dem Tisch liegen.', 'Richte dich auf und zieh die Hände zurück.'],
+    durationSec: 64, repetitions: '5-mal',
+    regions: ['Schultern'], relaxedRegions: ['Nacken', 'Hände'],
+    prerequisites: ['Du kannst die Unterarme schmerzfrei auf einen Tisch legen.'],
+    contraindications: [ALLG_KONTRA],
+    areas: ['schultern'],
+    breathing: 'Beim Vorgleiten ausatmen, beim Zurückkommen einatmen.',
+    commonMistakes: ['Die Arme vom Tisch abheben.', 'Die Schultern zu den Ohren ziehen.', 'Weiter gleiten, als es leicht geht.'],
+    alternatives: ['arme-pendeln', 'schultern-kreisen'],
+    animation: {
+      defaultView: 'seite', relaxed: ['nacken'],
+      views: { seite: { prop: 'tisch', poses: {
+        start: P(SIT_SIDE, { aL: [172, 92], aR: [172, 92] }),
+        vor: P(SIT_SIDE, { s1: 18, s2: 20, neck: 12, aL: [162, 88], aR: [162, 88] }) } } },
+      intro: { pose: 'start', sec: 5, caption: 'Setz dich vor einen Tisch. Die Unterarme und Hände liegen auf der Platte.' },
+      cycle: [
+        { to: 'vor', sec: 4, breath: 'aus', hold: 2, end: true, caption: 'Lehne dich nach vorn und lass die Hände über den Tisch gleiten.', cue: 'Nach vorn gleiten.', active: ['schultern'], track: 'haL', short: 'Nach vorn' },
+        { to: 'start', sec: 4, breath: 'ein', hold: 1, holdLabel: 'Pause', caption: 'Richte dich auf und zieh die Hände zurück.', cue: 'Und zurück.', active: ['schultern'], track: 'haL', short: 'Zurück' },
+      ],
+      reps: 5, outro: { sec: 4 },
+    },
+  }),
+
+  ex({
+    id: 'unterarme-aussen', name: 'Unterarme nach außen drehen', category: 'schultern', also: ['arme'],
+    description: 'Die Ellbogen bleiben angewinkelt am Körper. Du drehst beide Unterarme langsam nach außen und wieder nach vorn.',
+    goal: 'Die Muskeln ansprechen, die die Schulter von hinten führen, ohne die Arme zu heben.',
+    startPosition: 'Setz dich aufrecht hin. Winkle die Arme an, die Unterarme zeigen nach vorn, die Ellbogen liegen am Körper.',
+    steps: ['Dreh beide Unterarme langsam nach außen.', 'Halte kurz. Die Ellbogen bleiben am Körper.', 'Dreh die Unterarme langsam wieder nach vorn.'],
+    durationSec: 63, repetitions: '6-mal',
+    regions: ['Schultern'], relaxedRegions: ['Nacken', 'Hände'],
+    prerequisites: ['Du kannst die Ellbogen schmerzfrei anwinkeln.'],
+    contraindications: [ALLG_KONTRA],
+    areas: ['schultern'],
+    breathing: 'Beim Drehen nach außen einatmen, beim Zurückdrehen ausatmen.',
+    commonMistakes: ['Die Ellbogen vom Körper abheben.', 'Die Schultern hochziehen.', 'Mit Schwung drehen.'],
+    alternatives: ['ellbogen-zurueck', 'schulterblaetter-zusammen'],
+    animation: {
+      defaultView: 'seite', camera: 'schraeg', focus: 'oben', relaxed: ['nacken'],
+      views: { seite: { prop: 'stuhl', poses: {
+        start: P(SIT_SIDE, { aL: [180, 90], aR: [180, 90], fs: { faL: 1, faR: 1 } }),
+        aussen: P(SIT_SIDE, { aL: [180, 90], aR: [180, 90], fs: { faL: 0.62, faR: 0.62 } }) } } },
+      intro: { pose: 'start', sec: 5, caption: 'Winkle die Arme an. Die Unterarme zeigen nach vorn, die Ellbogen liegen am Körper.' },
+      cycle: [
+        { to: 'aussen', sec: 3, breath: 'ein', hold: 2, end: true, caption: 'Dreh beide Unterarme langsam nach außen. Die Ellbogen bleiben am Körper.', cue: 'Nach außen.', active: ['schultern'], track: 'haL', short: 'Nach außen' },
+        { to: 'start', sec: 3, breath: 'aus', hold: 1, holdLabel: 'Pause', caption: 'Dreh die Unterarme langsam wieder nach vorn.', cue: 'Und zurück.', active: ['schultern'], track: 'haL', short: 'Nach vorn' },
+      ],
+      reps: 6, outro: { sec: 4 },
+    },
+  }),
+
+  ex({
+    id: 'wanddruck-seite', name: 'Handrücken gegen die Wand drücken', category: 'schultern', also: ['arme'],
+    position: 'stehen', tags: { onChair: false, noChange: false, noMat: true }, equipment: ['Eine freie Wand'],
+    description: 'Du stehst seitlich neben einer Wand, der Ellbogen ist angewinkelt am Körper. Der Handrücken drückt leicht gegen die Wand, der Arm bewegt sich dabei nicht.',
+    goal: 'Die Schultermuskeln anspannen, ohne das Gelenk viel zu bewegen.',
+    startPosition: 'Stell dich seitlich neben eine Wand. Der Ellbogen auf der Wandseite ist angewinkelt und liegt am Körper, der Unterarm zeigt nach vorn.',
+    steps: ['Führe den Handrücken an die Wand.', 'Drück leicht dagegen und halte die Spannung.', 'Löse langsam wieder.', 'Dreh dich danach um und mach dasselbe mit dem anderen Arm.'],
+    durationSec: 69, repetitions: '5-mal, je 7 Sekunden halten',
+    regions: ['Schulter'], relaxedRegions: ['Nacken', 'Anderer Arm'],
+    prerequisites: ['Du kannst sicher frei stehen.'],
+    contraindications: [ALLG_KONTRA, 'Nur mit etwa einem Drittel der Kraft drücken.'],
+    areas: ['schultern'],
+    breathing: 'Beim Drücken ruhig weiteratmen, nicht die Luft anhalten.',
+    commonMistakes: ['Mit voller Kraft drücken.', 'Den Ellbogen vom Körper abheben.', 'Die Luft anhalten.'],
+    alternatives: ['unterarme-aussen', 'schulterblaetter-zusammen'],
+    animation: {
+      defaultView: 'seite', camera: 'schraeg', focus: 'oben', relaxed: ['nacken'],
+      views: { seite: { prop: 'wandseite', poses: {
+        start: { ...STAND_SIDE, grip: false, aL: [180, 90], aR: [180, 176], fs: { faL: 1.14 } },
+        druck: { ...STAND_SIDE, grip: false, aL: [180, 90], aR: [180, 176], fs: { faL: 0.972 } } } } },
+      intro: { pose: 'start', sec: 5, caption: 'Stell dich seitlich neben eine Wand. Der Ellbogen ist angewinkelt und liegt am Körper.' },
+      cycle: [
+        { to: 'druck', sec: 2, breath: 'aus', hold: 7, holdLabel: 'Drücken', end: true, caption: 'Drück den Handrücken leicht gegen die Wand. Atme ruhig weiter.', cue: 'Drücken.', active: ['schulterL'], track: 'haL', short: 'Drücken' },
+        { to: 'start', sec: 2, breath: 'ein', hold: 1, holdLabel: 'Pause', caption: 'Löse langsam wieder.', cue: 'Und lösen.', active: ['schulterL'], track: 'haL', short: 'Lösen' },
+      ],
+      reps: 5, outro: { sec: 4 },
+    },
+  }),
+
+  ex({
     id: 'vorbeuge-sitz', name: 'Aus der Hüfte nach vorn lehnen', category: 'mobilitaet', also: ['ruecken', 'huefte'],
     description: 'Du lehnst dich mit langem Rücken ein Stück nach vorn und richtest dich wieder auf. Die Hände gleiten zu den Knien.',
     goal: 'Hüfte und Rücken gemeinsam bewegen.',

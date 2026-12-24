@@ -684,5 +684,26 @@
   "fps": 20,
   "kb": 146,
   "motion": 15.48
+ },
+ "tischgleiten": {
+  "seconds": 11,
+  "frames": 220,
+  "fps": 20,
+  "kb": 135,
+  "motion": 12.88
+ },
+ "unterarme-aussen": {
+  "seconds": 9,
+  "frames": 180,
+  "fps": 20,
+  "kb": 84,
+  "motion": 3.24
+ },
+ "wanddruck-seite": {
+  "seconds": 12,
+  "frames": 240,
+  "fps": 20,
+  "kb": 96,
+  "motion": 2.48
  }
 }

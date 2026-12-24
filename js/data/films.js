@@ -442,6 +442,16 @@ export const FILMS = {
    "motion": 19.53,
    "kb": 381
   },
+  "tischgleiten": {
+   "seconds": 11,
+   "motion": 13.78,
+   "kb": 153
+  },
+  "unterarme-aussen": {
+   "seconds": 9,
+   "motion": 4.19,
+   "kb": 101
+  },
   "vierfuessler-1": {
    "seconds": 9,
    "motion": 17.57,
@@ -476,6 +486,11 @@ export const FILMS = {
    "seconds": 8,
    "motion": 10.83,
    "kb": 105
+  },
+  "wanddruck-seite": {
+   "seconds": 12,
+   "motion": 2.79,
+   "kb": 97
   },
   "wandliegestuetz-1": {
    "seconds": 8,
@@ -934,6 +949,16 @@ export const FILMS = {
    "motion": 18.88,
    "kb": 370
   },
+  "tischgleiten": {
+   "seconds": 11,
+   "motion": 12.88,
+   "kb": 135
+  },
+  "unterarme-aussen": {
+   "seconds": 9,
+   "motion": 3.24,
+   "kb": 84
+  },
   "vierfuessler-1": {
    "seconds": 9,
    "motion": 17.15,
@@ -968,6 +993,11 @@ export const FILMS = {
    "seconds": 8,
    "motion": 8.49,
    "kb": 89
+  },
+  "wanddruck-seite": {
+   "seconds": 12,
+   "motion": 2.48,
+   "kb": 96
   },
   "wandliegestuetz-1": {
    "seconds": 8,

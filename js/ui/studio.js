@@ -176,6 +176,8 @@ function roundedBox(w, h, d, r, material) {
   return mesh;
 }
 
+const TABLE_D = 0.62;
+
 function buildProps() {
   const group = new THREE.Group();
   const seatMat = new THREE.MeshStandardMaterial({ color: 0xf7f5f0, roughness: 0.85 });
@@ -214,18 +216,38 @@ function buildProps() {
   const wall = roundedBox(1.0, 2.2, 0.1, 0.02, seatMat);
   wall.castShadow = false;
 
-  group.add(stool, mat, rail, wall);
-  return { group, stool, mat, rail, wall };
+  // Tisch: Platte auf vier Beinen. Steht vor dem Hocker, die Höhe richtet sich nach den aufliegenden Händen.
+  const table = new THREE.Group();
+  const board = roundedBox(0.9, 0.03, TABLE_D, 0.03, seatMat);
+  table.add(board);
+  const tableLegs = [];
+  for (const x of [-0.4, 0.4]) for (const z of [-TABLE_D / 2 + 0.05, TABLE_D / 2 - 0.05]) {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.014, 1, 12), legMat);
+    leg.castShadow = true; leg.userData.at = [x, z]; tableLegs.push(leg); table.add(leg);
+  }
+  table.userData = { board, legs: tableLegs };
+
+  group.add(stool, mat, rail, wall, table);
+  return { group, stool, mat, rail, wall, table };
 }
 
 function placeProps(props, base) {
   const kind = base?.prop || 'keine';
-  props.stool.visible = kind === 'stuhl';
+  props.stool.visible = kind === 'stuhl' || kind === 'tisch';
+  props.table.visible = kind === 'tisch';
   props.mat.visible = kind === 'matte';
   props.rail.visible = kind === 'lehne';
-  props.wall.visible = kind === 'wand';
+  props.wall.visible = kind === 'wand' || kind === 'wandseite';
+  props.wall.rotation.y = kind === 'wandseite' ? Math.PI / 2 : 0;
+  if (kind === 'wandseite') props.wall.position.set(base.wallX + 0.05, 0, base.pelvis.z + 0.1);   // neben der linken Körperseite
   if (kind === 'wand') props.wall.position.set(base.pelvis.x, 0, base.wallZ + 0.05);   // die Wand steht auf dem Boden
-  if (kind === 'stuhl') {
+  if (kind === 'tisch') {
+    const h = base.tableTop - 0.038;
+    props.table.position.set(base.pelvis.x, 0, base.tableZ + TABLE_D / 2);
+    props.table.userData.board.position.y = h;
+    for (const leg of props.table.userData.legs) { leg.scale.y = h; leg.position.set(leg.userData.at[0], h / 2, leg.userData.at[1]); }
+  }
+  if (kind === 'stuhl' || kind === 'tisch') {
     const top = base.seatTop;
     props.stool.position.set(base.pelvis.x, 0, base.pelvis.z - 0.03);
     props.stool.userData.seat.position.y = top - 0.058;
@@ -704,7 +726,13 @@ function groundBase(rig, pose, plane, position = 'sitzen', prop = null) {
   const lift = floorY - min;
   base.seatTop = hipY + lift - 0.088 * (rig.height / 1.78);
   // Sitzfläche als Hindernis für hängende Hände (Maße wie in buildProps und placeProps).
-  if (base.prop === 'stuhl') base.seat = { x: 0, z: -0.03, y0: base.seatTop - 0.066, y1: base.seatTop, hw: 0.208, hd: 0.218 };
+  if (base.prop === 'stuhl' || base.prop === 'tisch') base.seat = { x: 0, z: -0.03, y0: base.seatTop - 0.066, y1: base.seatTop, hw: 0.208, hd: 0.218 };
+  if (base.prop === 'tisch') {
+    // Die Tischplatte kommt unter die Hände der Ausgangshaltung.
+    base.tableTop = (rig.L.hand.getWorldPosition(V()).y + rig.R.hand.getWorldPosition(V()).y) / 2 + lift - 0.035;
+    base.tableZ = 0.2;
+  }
+  if (base.prop === 'wandseite') base.wallX = rig.L.ua.getWorldPosition(V()).x - pelvis.x + 0.09;   // knapp neben der linken Schulter
   if (base.prop === 'lehne') {
     // Der Holm kommt dorthin, wo die Hände in der Ausgangshaltung sind. Dort bleiben sie dann.
     const off = V(-pelvis.x, lift, -pelvis.z);
@@ -754,7 +782,8 @@ function frameFor(s, poses, plane, base, focus = null) {
     return box;
   }
   box.min.y = Math.min(box.min.y, 0);
-  if (base?.prop === 'stuhl') { box.expandByPoint(V(base.pelvis.x - 0.24, 0, base.pelvis.z - 0.26)); box.expandByPoint(V(base.pelvis.x + 0.24, 0, base.pelvis.z + 0.2)); }
+  if (base?.prop === 'tisch') box.expandByPoint(V(base.pelvis.x, 0, base.pelvis.z + base.tableZ + TABLE_D));
+  if (base?.prop === 'stuhl' || base?.prop === 'tisch') { box.expandByPoint(V(base.pelvis.x - 0.24, 0, base.pelvis.z - 0.26)); box.expandByPoint(V(base.pelvis.x + 0.24, 0, base.pelvis.z + 0.2)); }
   return box;
 }
 

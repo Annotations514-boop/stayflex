@@ -17,8 +17,8 @@ export const PROGRAMS = [
   { id: 'entspannung', name: 'Kurze Entspannung', text: 'Zwei Minuten nur für den Atem', minutes: 2,
     prefs: { atmung: 3, entspannung: 3 }, calm: true, preview: 'atem-ruhe-sitz' },
   // Für Arme, die beim Anheben schmerzen: nur Übungen, bei denen die Oberarme unten bleiben.
-  { id: 'schulter', name: 'Schulter schonend', text: 'Beweglich bleiben, ohne die Arme zu heben', minutes: 5,
-    items: ['arme-pendeln', 'schultern-kreisen', 'schulterblaetter-zusammen', 'ellbogen-zurueck', 'nacken-neigen'],
+  { id: 'schulter', name: 'Schulter schonend', text: 'Beweglich bleiben, ohne die Arme zu heben', minutes: 8,
+    items: ['arme-pendeln', 'schultern-kreisen', 'tischgleiten', 'schulterblaetter-zusammen', 'unterarme-aussen', 'wanddruck-seite', 'ellbogen-zurueck', 'nacken-neigen'],
     areas: ['schultern', 'arme'], preview: 'arme-pendeln' },
 ];
 export const PROGRAM_BY_ID = Object.fromEntries(PROGRAMS.map((p) => [p.id, p]));

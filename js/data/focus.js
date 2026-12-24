@@ -19,12 +19,12 @@ export const FOCUS_AREAS = [
   },
   {
     id: 'schultern', name: 'Schultern', text: 'Die Schultern lösen und die Muskeln um die Schulterblätter kräftigen.',
-    lockern: ['schultern-fallen-lassen', 'schultern-heben-senken', 'schultern-kreisen', 'arme-pendeln', 'ellbogen-zurueck', 'schulterblaetter-zusammen', 'arme-vor-heben', 'arme-seitlich-heben', 'vierfuessler'],
-    staerken: ['rudern', 'haltung', 'wandliegestuetz'],
+    lockern: ['schultern-fallen-lassen', 'schultern-heben-senken', 'schultern-kreisen', 'arme-pendeln', 'ellbogen-zurueck', 'schulterblaetter-zusammen', 'tischgleiten', 'unterarme-aussen', 'arme-vor-heben', 'arme-seitlich-heben', 'vierfuessler'],
+    staerken: ['wanddruck-seite', 'rudern', 'haltung', 'wandliegestuetz'],
   },
   {
     id: 'arme', name: 'Arme', text: 'Ellbogen und Arme locker bewegen und die Armkraft erhalten.',
-    lockern: ['arme-pendeln', 'ellbogen-beugen', 'arme-vor-heben', 'arme-seitlich-heben'],
+    lockern: ['arme-pendeln', 'ellbogen-beugen', 'tischgleiten', 'unterarme-aussen', 'arme-vor-heben', 'arme-seitlich-heben'],
     staerken: ['rudern', 'wandliegestuetz'],
   },
   {
